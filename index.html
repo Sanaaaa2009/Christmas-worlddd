@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Christmas Cottage</title>
+<meta name="claude:search" content="A walkable 3D Christmas cottage on a snowy night. A chibi capybara in a red scarf walks up, knocks and leaves a letter. Walk inside with WASD, arrow keys or on-screen arrows to find a blocky Minecraft-style tree, fireplace, sofa, kitchen with cookies and cocoa, a reading corner and a radio. Santa and his reindeer rarely cross the moon. Like a cozy first-person holiday exploration game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="c"></div><div id="cross"></div><div id="tip"></div><div id="hint"></div><div id="toast"></div>
+<div id="pad"><button class="pb" data-k="f" style="grid-area:1/2" aria-label="Forward">&#9650;</button><button class="pb" data-k="l" style="grid-area:2/1" aria-label="Left">&#9664;</button><button class="pb" data-k="r" style="grid-area:2/3" aria-label="Right">&#9654;</button><button class="pb" data-k="b" style="grid-area:3/2" aria-label="Back">&#9660;</button></div>
+<div id="start" class="ov"><div class="pane"><h2>A Christmas Cottage</h2><p id="how"></p><button class="btn" id="go">Step into the snow</button></div></div>
+<div id="card" class="ov" hidden><div class="pane l" id="pane"><h2 id="ct"></h2><p id="cb"></p><div style="text-align:center"><button class="btn" id="cx">Close</button></div></div></div>
+<button id="addm" class="tool" hidden>+ Add 3D model (M)</button><input id="file" type="file" accept=".glb" hidden>
+<div id="edit" hidden><b id="en"></b>
+<button data-a="rl">Rotate &#10226;</button><button data-a="rr">Rotate &#10227;</button><button data-a="sm">Smaller</button><button data-a="bg">Bigger</button>
+<button data-a="fw">Farther</button><button data-a="bk">Closer</button><button data-a="l">Left</button><button data-a="r">Right</button>
+<button data-a="up">Up</button><button data-a="dn">Down</button><button data-a="copy" class="g">Copy setting</button><button data-a="done" class="g">Done</button>
+<button data-a="del" style="grid-column:1/-1;background:#555">Delete model</button></div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="src/config.js"></script>
+<script src="src/core.js"></script>
+<script src="src/world.js"></script>
+<script src="src/house.js"></script>
+<script src="src/interior.js"></script>
+<script src="src/capybara.js"></script>
+<script src="src/santa.js"></script>
+<script src="src/weather.js"></script>
+<script src="src/controls.js"></script>
+<script src="src/models.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

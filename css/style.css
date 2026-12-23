@@ -1,0 +1,85 @@
+/* A Christmas Cottage: all page styling */
+:root{
+   --paper:#254972;
+  --ink:#f5f2ee;
+  --red:#142b4d;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#254972;
+    --ink:#f5f2ee;
+    --red:#142b4d;
+  }
+}
+
+:root[data-theme="dark"]{
+  --paper:#254972;
+  --ink:#f5f2ee;
+  --red:#142b4d;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:#0a1230;font-family:'Fredoka','Trebuchet MS',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0}
+#cross{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff8;pointer-events:none;transition:.15s;display:none}
+#cross.on{width:22px;height:22px;margin:-11px;background:#ffd98a44;border:2px solid var(--gold)}
+#tip{position:fixed;left:50%;top:calc(50% + 26px);transform:translateX(-50%);color:#fff;text-shadow:0 2px 6px #000b;font-size:18px;pointer-events:none}
+#hint,#toast{position:fixed;left:0;right:0;text-align:center;color:var(--gold);text-shadow:0 2px 8px #000c;pointer-events:none;padding:0 14px;transition:opacity .6s;font-size:clamp(16px,2.6vw,21px)}
+#hint{top:calc(env(safe-area-inset-top,0px) + 12px)}
+#toast{bottom:calc(env(safe-area-inset-bottom,0px) + 30px);opacity:0;color:#fff}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#050a1ccc}
+.ov[hidden]{display:none}
+.pane{
+  width:min(1500px, 96vw);
+  height:95vh;
+  max-height:95vh;
+  overflow:auto;
+  box-sizing:border-box;
+  background:var(--paper);
+  color:var(--ink);
+  border:4px solid #142b4d;
+  border-radius:24px;
+  padding:35px 55px;
+  text-align:center;
+  box-shadow:0 14px 44px #000a;
+
+  font-family:'Georgia', 'Palatino Linotype', serif;
+  font-size:23px;
+  font-weight:500;
+  line-height:1.6;
+}
+
+.pane h2{
+  margin:0 0 22px;
+  font-family:'Georgia', serif;
+  font-size:48px;
+  font-weight:700;
+  color:var(--blue);
+  line-height:1.2;
+}
+
+.pane p{
+  margin:0 0 18px;
+  white-space:pre-line;
+  font-size:23px;
+  font-weight:600;
+  line-height:1.6;
+}
+
+.l p{
+  text-align:left;
+}
+.btn{font:inherit;font-weight:600;font-size:18px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:11px 28px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#start .pane{background:transparent;border:0;box-shadow:none;color:#fff}
+#start h2{font-size:clamp(34px,7vw,56px);color:var(--gold)}
+#pad{position:fixed;left:calc(env(safe-area-inset-left,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:none;grid-template:repeat(3,60px)/repeat(3,60px);gap:6px}
+.pb{border-radius:18px;border:2px solid #ffd98a99;background:#0a123099;color:var(--gold);font-size:26px;touch-action:none}
+.pb:active{background:#ffd98a55}
+.tool{position:fixed;top:calc(env(safe-area-inset-top,0px) + 46px);right:12px;font:inherit;font-size:15px;background:#0a123099;color:var(--gold);border:2px solid #ffd98a99;border-radius:12px;padding:8px 12px;cursor:pointer}
+#edit{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:250px;background:var(--paper);color:var(--ink);border:3px solid var(--red);border-radius:16px;padding:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:15px}
+#edit[hidden]{display:none}
+#edit b{grid-column:1/-1;text-align:center;font-size:17px}
+#edit button{font:inherit;border:0;border-radius:10px;padding:8px;background:var(--red);color:#fff;cursor:pointer}
+#edit button.g{background:#2f7a52}
+
