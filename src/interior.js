@@ -298,37 +298,38 @@ BX(.02, .6, .02, std(0xd8d8e0), .35, 1.55, -.1, radio).rotation.z = -.4;
 solid(.55, -4.9, 2.1, -4.1);
 proxy(radio, .7, 0, 1, 0);
 
+
 // Radio audio
 let ac, music = false;
 let radioAudio = null;
 
-const RADIO_SONG = "assets/audio/Toddys song.mp3";
+const RADIO_SONG = "assets/audio/Toddys%20song.mp3";
 
-mk(radio, 'Turn the radio on or off', () => {
-  if (!ac) {
-    toast('Click Start first, then try the radio.');
-    return;
-  }
-
+mk(radio, 'Turn the radio on or off', async () => {
   if (!radioAudio) {
     radioAudio = new Audio(RADIO_SONG);
     radioAudio.loop = true;
     radioAudio.volume = 0.8;
+    radioAudio.preload = "auto";
   }
 
   if (!music) {
-    music = true;
-
-    radioAudio.play().catch(err => {
+    try {
+      await radioAudio.play();
+      music = true;
+      toast('Now playing!');
+    } catch (err) {
       music = false;
       console.error('Radio playback error:', err);
-      toast('The song could not play. Check the browser console.');
-    });
+      toast('Playback failed: ' + err.name);
+    }
   } else {
-    music = false;
     radioAudio.pause();
+    music = false;
+    toast('Radio paused.');
   }
 });
+
 
 // ---------- SOUND EFFECTS ----------
 function chime() {
